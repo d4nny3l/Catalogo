@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catálogo de Equipamentos — Dannyel</title>
+<meta name="description" content="Áudio profissional e instrumentos usados à venda em Águas Lindas de Goiás. Fotos reais, descrição e preço de cada item.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--profundo:#17324D;--vivo:#166AA6;--ambar:#E7AA45;--gelo:#F5F8FB;--borda:#D1DBE5;--texto:#17324D;--suave:#4A6076}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--gelo);color:var(--texto);
+ background-image:linear-gradient(#e3ebf2 1px,transparent 1px),linear-gradient(90deg,#e3ebf2 1px,transparent 1px);
+ background-size:28px 28px}
+.wrap{max-width:1120px;margin:0 auto;padding:20px 16px 48px}
+.topo{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.marca{font-weight:800;letter-spacing:.04em;line-height:1.25}
+.marca span{color:var(--vivo)}
+.marca small{display:block;font-weight:400;color:var(--suave);letter-spacing:0}
+.selo{background:#fff;border:1px solid var(--borda);border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px}
+.selo i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--ambar);margin-right:8px}
+.hero{background:var(--profundo);color:#fff;border-radius:24px;padding:36px 28px}
+.eyebrow{letter-spacing:.18em;font-weight:700;font-size:13px}
+.eyebrow::before{content:"";display:inline-block;width:26px;height:3px;background:var(--ambar);vertical-align:middle;margin-right:12px}
+.hero h1{font-size:clamp(34px,6vw,56px);line-height:1.05;margin:16px 0}
+.hero p{color:#D7E4EF;font-size:17px;line-height:1.55;max-width:640px}
+.btn{display:inline-block;border-radius:11px;padding:14px 22px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:16px}
+.btn-ambar{background:var(--ambar);color:var(--profundo);margin-top:22px}
+.btn-vivo{background:var(--vivo);color:#fff}
+.secao{margin:34px 0 14px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.secao h2{font-size:26px}
+.secao p{color:var(--suave)}
+.filtros{background:#fff;border:1px solid var(--borda);border-radius:14px;padding:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.filtros input{flex:1;min-width:180px;padding:12px 14px;border:1px solid var(--borda);border-radius:11px;font:inherit}
+.chip{border:1px solid var(--borda);background:#fff;border-radius:999px;padding:9px 15px;font:inherit;font-weight:600;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--vivo);color:#fff;border-color:var(--vivo)}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin-top:18px}
+.card{background:#fff;border:1px solid var(--borda);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.foto{position:relative;aspect-ratio:4/3;background:#E8EFF5;cursor:pointer}
+.foto img{width:100%;height:100%;object-fit:cover;display:block}
+.status{position:absolute;top:10px;left:10px;background:#fff;border:1px solid var(--borda);border-radius:999px;padding:5px 11px;font-size:13px;font-weight:700}
+.nfotos{position:absolute;bottom:10px;right:10px;background:rgba(23,50,77,.85);color:#fff;border-radius:999px;padding:4px 10px;font-size:13px;font-weight:600}
+.vendido .foto img{filter:grayscale(1)}
+.faixa{position:absolute;top:38%;left:-12%;width:124%;transform:rotate(-14deg);background:var(--profundo);color:#fff;
+ text-align:center;font-weight:800;letter-spacing:.3em;padding:9px 0;font-size:18px}
+.corpo{padding:16px;display:flex;flex-direction:column;gap:9px;flex:1}
+.cat{color:var(--vivo);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.card h3{font-size:18px;line-height:1.3}
+.desc{color:var(--suave);font-size:14.5px;line-height:1.5;flex:1}
+.preco{font-size:24px;font-weight:800}
+.vendido .preco{text-decoration:line-through;color:var(--suave)}
+.card .btn{text-align:center}
+.vazio{grid-column:1/-1;text-align:center;color:var(--suave);padding:36px 0}
+footer{margin-top:40px;color:var(--suave);font-size:14px;line-height:1.6}
+dialog{border:0;border-radius:16px;padding:0;max-width:min(920px,94vw);width:100%}
+dialog::backdrop{background:rgba(23,50,77,.72)}
+.modal{padding:18px}
+.modal img{width:100%;max-height:62vh;object-fit:contain;background:#E8EFF5;border-radius:12px}
+.modal h3{margin:14px 0 6px;font-size:21px}
+.modal .desc{margin-bottom:12px}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:10px;flex-wrap:wrap}
+.nav button{border:1px solid var(--borda);background:#fff;border-radius:11px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer}
+.fechar{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;font-size:19px;cursor:pointer;font-weight:800}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header class="topo">
+  <div class="marca">CATÁLOGO <span>/</span> EQUIPAMENTOS<small>Áudio profissional e instrumentos usados</small></div>
+  <div class="selo"><i></i>Águas Lindas de Goiás · GO</div>
+ </header>
+
+ <section class="hero">
+  <div class="eyebrow">FOTOS REAIS DE CADA ITEM</div>
+  <h1>Equipamentos<br>à venda.</h1>
+  <p>Áudio profissional e instrumentos usados, com descrição e preço de cada item. Estou aberto a negociação — retirada em Águas Lindas de Goiás.</p>
+  <a class="btn btn-ambar" href="https://wa.me/5561998742717?text=Ol%C3%A1!%20Vi%20o%20cat%C3%A1logo%20de%20equipamentos%20e%20quero%20saber%20mais." target="_blank" rel="noopener">WhatsApp (61) 99874-2717</a>
+ </section>
+
+ <div class="secao"><h2>01 · Itens</h2><p id="contagem"></p></div>
+
+ <div class="filtros" role="group" aria-label="Filtros">
+  <input id="busca" type="search" placeholder="Buscar equipamento…" aria-label="Buscar equipamento">
+  <span id="chips"></span>
+ </div>
+
+ <main class="grade" id="grade"></main>
+
+ <footer>
+  Item vendido fica marcado com a faixa <strong>VENDIDO</strong> e preço riscado — o que está disponível, está aqui.<br>
+  Retirada em Águas Lindas de Goiás · GO. Estou aberto a negociação.
+ </footer>
+</div>
+
+<dialog id="modal" aria-label="Detalhe do item">
+ <button class="fechar" id="fechar" aria-label="Fechar">×</button>
+ <div class="modal">
+  <img id="mFoto" alt="">
+  <div class="nav">
+   <button id="ant">← Anterior</button><span id="mPos"></span><button id="prox">Próxima →</button>
+  </div>
+  <h3 id="mTitulo"></h3>
+  <p class="desc" id="mDesc"></p>
+  <p class="preco" id="mPreco"></p>
+  <p style="margin-top:14px"><a class="btn btn-vivo" id="mWhats" target="_blank" rel="noopener">Chamar no WhatsApp</a></p>
+ </div>
+</dialog>
+
+<script src="dados.js"></script>
+<script src="fotos-b115mp3.js"></script>
+<script src="fotos-d620.js"></script>
+<script src="fotos-leacs.js"></script>
+<script src="fotos-de7.js"></script>
+<script src="fotos-oneal.js"></script>
+<script src="fotos-techvox.js"></script>
+<script src="fotos-dcx.js"></script>
+<script src="fotos-wattsom.js"></script>
+<script src="fotos-fbq.js"></script>
+<script src="fotos-pgx4.js"></script>
+<script src="fotos-wp10.js"></script>
+<script src="fotos-wp5g.js"></script>
+<script>
+const fmt=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+const whats=t=>'https://wa.me/5561998742717?text='+encodeURIComponent('Olá! Tenho interesse no item "'+t+'" do catálogo. Ainda está disponível?');
+let filtro='Todos';
+const cats=['Todos','Disponíveis','Vendidos',...new Set(ITENS.map(i=>i.cat))];
+const chips=document.getElementById('chips');
+cats.forEach(c=>{
+  const b=document.createElement('button');b.className='chip';b.textContent=c;
+  b.setAttribute('aria-pressed',c===filtro?'true':'false');
+  b.onclick=()=>{filtro=c;[...chips.children].forEach(x=>x.setAttribute('aria-pressed',x.textContent===c?'true':'false'));render();};
+  chips.appendChild(b);
+});
+function render(){
+  const q=document.getElementById('busca').value.toLowerCase();
+  const lista=ITENS.filter(i=>{
+    const okF=filtro==='Todos'||(filtro==='Disponíveis'&&i.status!=='vendido')||(filtro==='Vendidos'&&i.status==='vendido')||i.cat===filtro;
+    return okF&&(i.title+' '+i.cat+' '+i.desc).toLowerCase().includes(q);
+  });
+  document.getElementById('contagem').textContent=lista.length+' de '+ITENS.length+' itens';
+  const g=document.getElementById('grade');g.innerHTML='';
+  if(!lista.length){g.innerHTML='<p class="vazio">Nenhum item encontrado com esse filtro.</p>';return;}
+  lista.forEach(i=>{
+    const vendido=i.status==='vendido';
+    const card=document.createElement('article');card.className='card'+(vendido?' vendido':'');
+    card.innerHTML=
+     '<div class="foto" role="button" tabindex="0" aria-label="Ver fotos de '+i.title+'">'+
+       '<img loading="lazy" alt="Foto de '+i.title+'">'+
+       '<span class="status">'+(vendido?'✕ Vendido':'● Disponível')+'</span>'+
+       (vendido?'<span class="faixa">VENDIDO</span>':'')+
+       '<span class="nfotos">'+i.nphotos+' fotos</span></div>'+
+     '<div class="corpo"><span class="cat">'+i.cat+'</span><h3>'+i.title+'</h3>'+
+     '<p class="desc">'+i.desc+'</p><p class="preco">'+fmt(i.price)+'</p>'+
+     '<a class="btn btn-vivo" target="_blank" rel="noopener" href="'+whats(i.title)+'">Chamar no WhatsApp</a></div>';
+    card.querySelector('img').src=FOTOS[i.id][0];
+    const abrir=()=>abre(i);
+    card.querySelector('.foto').onclick=abrir;
+    card.querySelector('.foto').onkeydown=e=>{if(e.key==='Enter'||e.key===' ')abrir();};
+    g.appendChild(card);
+  });
+}
+document.getElementById('busca').addEventListener('input',render);
+let atual=null,pos=0;
+const modal=document.getElementById('modal');
+function mostra(){
+  document.getElementById('mFoto').src=FOTOS[atual.id][pos];
+  document.getElementById('mFoto').alt='Foto '+(pos+1)+' de '+atual.title;
+  document.getElementById('mPos').textContent='Foto '+(pos+1)+' de '+atual.nphotos;
+}
+function abre(i){
+  atual=i;pos=0;
+  document.getElementById('mTitulo').textContent=i.title;
+  document.getElementById('mDesc').textContent=i.desc;
+  document.getElementById('mPreco').textContent=fmt(i.price)+(i.status==='vendido'?' — VENDIDO':'');
+  document.getElementById('mWhats').href=whats(i.title);
+  mostra();modal.showModal();
+}
+document.getElementById('ant').onclick=()=>{pos=(pos-1+atual.nphotos)%atual.nphotos;mostra();};
+document.getElementById('prox').onclick=()=>{pos=(pos+1)%atual.nphotos;mostra();};
+document.getElementById('fechar').onclick=()=>modal.close();
+modal.addEventListener('click',e=>{if(e.target===modal)modal.close();});
+render();
+</script>
+</body>
+</html>
